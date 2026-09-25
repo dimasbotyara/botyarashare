@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="download-page">
+    <div class="download-card">
+        <h1 class="brand-title">botyarashare</h1>
+        <div id="dl-loading" class="dl-loading">
+            <span class="nf-icon spinning">󰔟</span>
+            <p data-i18n="loading">Загрузка...</p>
+        </div>
+        <div id="dl-info" class="dl-info hidden">
+            <span class="nf-icon dl-file-icon">󰈔</span>
+            <h2 id="dl-filename"></h2>
+            <p id="dl-filesize"></p>
+            <p id="dl-owner"></p>
+            <a id="dl-btn" class="btn btn-primary btn-lg">
+                <span class="nf-icon">󰇚</span>
+                <span data-i18n="download">Скачать</span>
+            </a>
+        </div>
+        <div id="dl-error" class="dl-error hidden">
+            <span class="nf-icon dl-error-icon">󰀦</span>
+            <p id="dl-error-msg"></p>
+        </div>
+    </div>
+</div>
+<script>
+    const FILE_ID = '{{ file_id }}';
+    document.addEventListener('DOMContentLoaded', () => {
+        fetch(`/api/files/${FILE_ID}/info`)
+            .then(r => r.json())
+            .then(data => {
+                document.getElementById('dl-loading').classList.add('hidden');
+                if (data.error) {
+                    document.getElementById('dl-error').classList.remove('hidden');
+                    document.getElementById('dl-error-msg').textContent =
+                        data.error === 'expired' ? (window._i18n?.expired || 'Ссылка истекла') :
+                        (window._i18n?.not_found || 'Файл не найден');
+                } else {
+                    document.getElementById('dl-info').classList.remove('hidden');
+                    document.getElementById('dl-filename').textContent = data.name;
+                    document.getElementById('dl-filesize').textContent = formatSize(data.size);
+                    document.getElementById('dl-owner').textContent = data.owner;
+                    document.getElementById('dl-btn').href = `/download/${FILE_ID}`;
+                }
+            });
+    });
+    function formatSize(b) {
+        if (b < 1024) return b + ' B';
+        if (b < 1048576) return (b/1024).toFixed(1) + ' KB';
+        if (b < 1073741824) return (b/1048576).toFixed(1) + ' MB';
+        return (b/1073741824).toFixed(2) + ' GB';
+    }
+</script>
+{% endblock %}

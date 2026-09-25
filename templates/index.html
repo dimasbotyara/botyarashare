@@ -1,0 +1,392 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Auth Modal -->
+<div id="auth-modal" class="modal-overlay">
+    <div class="modal auth-modal">
+        <div class="modal-header">
+            <h1 class="brand-title">botyarashare</h1>
+        </div>
+        <div class="auth-tabs">
+            <button class="auth-tab active" data-tab="login" data-i18n="login">Вход</button>
+            <button class="auth-tab" data-tab="register" data-i18n="register">Регистрация</button>
+        </div>
+        <form id="auth-form" class="auth-form">
+            <div class="form-group">
+                <label data-i18n="username_label">Логин</label>
+                <input type="text" id="auth-username" maxlength="24" autocomplete="username" required>
+            </div>
+            <div class="form-group">
+                <label data-i18n="password_label">Пароль</label>
+                <input type="password" id="auth-password" minlength="4" autocomplete="current-password" required>
+            </div>
+            <div id="auth-error" class="form-error hidden"></div>
+            <button type="submit" class="btn btn-primary btn-full" id="auth-submit">
+                <span data-i18n="login_btn">Войти</span>
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- Main App -->
+<div id="app" class="app-container hidden">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <span class="brand">botyarashare</span>
+            <button id="sidebar-toggle-close" class="sidebar-toggle-btn nf-icon">󰅁</button>
+        </div>
+        <nav class="sidebar-nav">
+            <button class="nav-item active" data-page="files">
+                <span class="nf-icon">󰉋</span>
+                <span data-i18n="my_files">Мои файлы</span>
+            </button>
+            <button class="nav-item" data-page="send">
+                <span class="nf-icon">󰕒</span>
+                <span data-i18n="send">Отправить</span>
+            </button>
+            <button class="nav-item" data-page="receive">
+                <span class="nf-icon">󰇚</span>
+                <span data-i18n="receive">Получить</span>
+                <span id="receive-badge" class="badge hidden">0</span>
+            </button>
+            <button class="nav-item" data-page="users">
+                <span class="nf-icon">󰡉</span>
+                <span data-i18n="users">Пользователи</span>
+            </button>
+            <button class="nav-item" data-page="settings">
+                <span class="nf-icon">󰒓</span>
+                <span data-i18n="settings">Настройки</span>
+            </button>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <span class="nf-icon">󰀄</span>
+                <span id="sidebar-username">User</span>
+            </div>
+            <button id="logout-btn" class="nf-icon logout-btn" title="Logout">󰍃</button>
+        </div>
+    </aside>
+
+    <!-- Sidebar overlay for tablet -->
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+    <!-- Mobile sidebar toggle -->
+    <button id="sidebar-toggle-open" class="sidebar-toggle-mobile nf-icon">󰍜</button>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Notification Area -->
+        <div id="notifications" class="notifications"></div>
+
+        <!-- Page: My Files -->
+        <div id="page-files" class="page active">
+            <div class="page-header">
+                <h2 data-i18n="my_files">Мои файлы</h2>
+            </div>
+            <div id="files-grid" class="files-grid">
+                <div class="empty-state">
+                    <span class="nf-icon empty-icon">󰉋</span>
+                    <p data-i18n="no_files">Нет файлов</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page: Send -->
+        <div id="page-send" class="page">
+            <div class="page-header">
+                <h2 data-i18n="send">Отправить</h2>
+            </div>
+
+            <!-- Step 1: Settings -->
+            <div id="send-step-settings" class="send-step">
+                <div class="send-settings-card">
+                    <h3 data-i18n="share_method">Способ отправки</h3>
+                    <div class="toggle-group">
+                        <button class="toggle-btn active" data-share-type="link">
+                            <span class="nf-icon">󰌷</span>
+                            <span data-i18n="by_link">По ссылке</span>
+                        </button>
+                        <button class="toggle-btn" data-share-type="direct">
+                            <span class="nf-icon">󰁥</span>
+                            <span data-i18n="direct_send">Напрямую</span>
+                        </button>
+                    </div>
+
+                    <!-- Link Settings -->
+                    <div id="link-settings" class="sub-settings">
+                        <div class="form-group">
+                            <label data-i18n="max_downloads">Макс. скачиваний</label>
+                            <div class="input-with-hint">
+                                <input type="number" id="max-downloads" min="0" max="1000" value="0">
+                                <span class="hint" data-i18n="zero_unlimited">0 = без лимита</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="expire_time">Время хранения</label>
+                            <select id="expire-time">
+                                <option value="1">1 мин</option>
+                                <option value="5">5 мин</option>
+                                <option value="15">15 мин</option>
+                                <option value="30">30 мин</option>
+                                <option value="60">1 час</option>
+                                <option value="360">6 часов</option>
+                                <option value="1440" selected>24 часа</option>
+                                <option value="4320">3 дня</option>
+                                <option value="10080">7 дней</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Direct Settings -->
+                    <div id="direct-settings" class="sub-settings hidden">
+                        <div class="form-group">
+                            <label data-i18n="select_recipient">Выберите получателя</label>
+                            <div id="recipient-list" class="recipient-list">
+                                <p class="loading" data-i18n="loading">Загрузка...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="send-next-btn" class="btn btn-primary btn-full">
+                        <span data-i18n="next_select_file">Далее — выбрать файл</span>
+                        <span class="nf-icon">󰁔</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 2: Upload -->
+            <div id="send-step-upload" class="send-step hidden">
+                <button id="send-back-btn" class="btn btn-ghost">
+                    <span class="nf-icon">󰁍</span>
+                    <span data-i18n="back">Назад</span>
+                </button>
+
+                <div id="drop-zone" class="drop-zone">
+                    <span class="nf-icon drop-icon">󰅧</span>
+                    <p data-i18n="drop_files">Перетащите файл сюда</p>
+                    <p class="drop-sub" data-i18n="or_click">или нажмите для выбора</p>
+                    <input type="file" id="file-input" hidden>
+                </div>
+
+                <div id="upload-progress-area" class="upload-progress hidden">
+                    <div class="upload-file-info">
+                        <span class="nf-icon">󰈔</span>
+                        <span id="upload-filename">file.txt</span>
+                        <span id="upload-filesize">0 MB</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div id="upload-progress-bar" class="progress-bar"></div>
+                    </div>
+                    <div class="upload-stats">
+                        <span id="upload-percent">0%</span>
+                        <span id="upload-speed">0 MB/s</span>
+                    </div>
+                    <button id="upload-cancel-btn" class="btn btn-danger btn-sm">
+                        <span class="nf-icon">󰅖</span>
+                        <span data-i18n="cancel">Отмена</span>
+                    </button>
+                </div>
+
+                <div id="upload-result" class="upload-result hidden">
+                    <div class="result-success">
+                        <span class="nf-icon result-icon">󰄬</span>
+                        <h3 data-i18n="upload_success">Файл загружен!</h3>
+                    </div>
+                    <div id="result-link-area" class="result-link-area">
+                        <label data-i18n="share_link">Ссылка для скачивания:</label>
+                        <div class="copy-field">
+                            <input type="text" id="result-link" readonly>
+                            <button id="copy-link-btn" class="btn btn-accent btn-sm">
+                                <span class="nf-icon">󰆏</span>
+                            </button>
+                        </div>
+                        <div class="copy-field">
+                            <label data-i18n="file_id">ID файла:</label>
+                            <input type="text" id="result-id" readonly>
+                            <button id="copy-id-btn" class="btn btn-accent btn-sm">
+                                <span class="nf-icon">󰆏</span>
+                            </button>
+                        </div>
+                    </div>
+                    <button id="send-another-btn" class="btn btn-primary">
+                        <span class="nf-icon">󰐕</span>
+                        <span data-i18n="send_another">Отправить ещё</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page: Receive -->
+        <div id="page-receive" class="page">
+            <div class="page-header">
+                <h2 data-i18n="receive">Получить</h2>
+            </div>
+            <div class="receive-input-area">
+                <div class="smart-input-group">
+                    <span class="nf-icon input-icon">󰇚</span>
+                    <input type="text" id="receive-input"
+                           data-i18n-placeholder="paste_link_or_id"
+                           placeholder="Вставьте ссылку или ID файла">
+                    <button id="receive-fetch-btn" class="btn btn-primary">
+                        <span class="nf-icon">󰁔</span>
+                    </button>
+                </div>
+            </div>
+            <div id="receive-file-info" class="receive-file-info hidden">
+                <div class="file-info-card">
+                    <span class="nf-icon file-info-icon">󰈔</span>
+                    <div class="file-info-details">
+                        <span id="receive-file-name">filename.txt</span>
+                        <span id="receive-file-size">0 MB</span>
+                        <span id="receive-file-owner"></span>
+                    </div>
+                    <button id="receive-download-btn" class="btn btn-primary">
+                        <span class="nf-icon">󰇚</span>
+                        <span data-i18n="download">Скачать</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="incoming-files" class="incoming-files">
+                <h3 data-i18n="incoming">Входящие</h3>
+                <div id="incoming-list" class="incoming-list">
+                    <p class="empty-hint" data-i18n="no_incoming">Нет входящих файлов</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page: Users -->
+        <div id="page-users" class="page">
+            <div class="page-header">
+                <h2 data-i18n="users">Пользователи</h2>
+            </div>
+            <div id="users-list" class="users-list"></div>
+        </div>
+
+        <!-- Page: Settings -->
+        <div id="page-settings" class="page">
+            <div class="page-header">
+                <h2 data-i18n="settings">Настройки</h2>
+            </div>
+            <div class="settings-sections">
+                <!-- Profile -->
+                <section class="settings-section">
+                    <h3><span class="nf-icon">󰀄</span> <span data-i18n="profile">Профиль</span></h3>
+                    <div class="form-group">
+                        <label data-i18n="display_name">Отображаемое имя</label>
+                        <input type="text" id="set-display-name" maxlength="24">
+                        <button id="save-display-name" class="btn btn-accent btn-sm" data-i18n="save">Сохранить</button>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="change_password">Сменить пароль</label>
+                        <input type="password" id="set-current-pw" data-i18n-placeholder="current_password" placeholder="Текущий пароль">
+                        <input type="password" id="set-new-pw" data-i18n-placeholder="new_password" placeholder="Новый пароль (мин. 4)">
+                        <button id="save-password" class="btn btn-accent btn-sm" data-i18n="change">Изменить</button>
+                    </div>
+                </section>
+
+                <!-- Appearance -->
+                <section class="settings-section">
+                    <h3><span class="nf-icon">󰃣</span> <span data-i18n="appearance">Внешний вид</span></h3>
+                    <div class="form-group">
+                        <label data-i18n="theme">Тема</label>
+                        <div id="theme-selector" class="theme-selector"></div>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="accent_color">Акцентный цвет</label>
+                        <div id="accent-selector" class="accent-selector"></div>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="language">Язык</label>
+                        <select id="set-language">
+                            <option value="auto">Auto</option>
+                            <option value="ru">Русский</option>
+                            <option value="en">English</option>
+                        </select>
+                    </div>
+                </section>
+
+                <!-- General -->
+                <section class="settings-section">
+                    <h3><span class="nf-icon">󰒓</span> <span data-i18n="general">Основные</span></h3>
+                    <div class="form-group">
+                        <label data-i18n="speed_unit">Единица скорости</label>
+                        <div class="toggle-group">
+                            <button class="toggle-btn speed-unit-btn active" data-unit="mbytes">MB/s</button>
+                            <button class="toggle-btn speed-unit-btn" data-unit="mbits">Mbit/s</button>
+                        </div>
+                    </div>
+                    <div class="form-group toggle-row">
+                        <label data-i18n="browser_notif">Браузерные уведомления</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="set-browser-notif" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="form-group toggle-row">
+                        <label data-i18n="incognito">Режим инкогнито</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="set-incognito">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="form-group toggle-row">
+                        <label data-i18n="accept_files">Принимать файлы</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="set-accept-files" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="default_expire">Время хранения по умолчанию</label>
+                        <select id="set-default-expire">
+                            <option value="1">1 мин</option>
+                            <option value="5">5 мин</option>
+                            <option value="15">15 мин</option>
+                            <option value="30">30 мин</option>
+                            <option value="60">1 час</option>
+                            <option value="360">6 часов</option>
+                            <option value="1440">24 часа</option>
+                            <option value="4320">3 дня</option>
+                            <option value="10080">7 дней</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="default_max_dl">Макс. скачиваний по умолчанию</label>
+                        <input type="number" id="set-default-max-dl" min="0" max="1000" value="0">
+                        <span class="hint" data-i18n="zero_unlimited">0 = без лимита</span>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Mobile Tab Bar -->
+    <nav id="mobile-tabbar" class="mobile-tabbar">
+        <button class="tab-item active" data-page="files">
+            <span class="nf-icon">󰉋</span>
+            <span data-i18n="files_short">Файлы</span>
+        </button>
+        <button class="tab-item" data-page="send">
+            <span class="nf-icon">󰕒</span>
+            <span data-i18n="send_short">Отправить</span>
+        </button>
+        <button class="tab-item" data-page="receive">
+            <span class="nf-icon">󰇚</span>
+            <span data-i18n="receive_short">Получить</span>
+            <span class="tab-badge hidden">0</span>
+        </button>
+        <button class="tab-item" data-page="users">
+            <span class="nf-icon">󰡉</span>
+            <span data-i18n="users_short">Онлайн</span>
+        </button>
+        <button class="tab-item" data-page="settings">
+            <span class="nf-icon">󰒓</span>
+            <span data-i18n="settings_short">Настройки</span>
+        </button>
+    </nav>
+</div>
+
+{% endblock %}

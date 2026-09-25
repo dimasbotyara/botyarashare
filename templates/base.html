@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="catppuccin-mocha" data-accent="green">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>botyarashare</title>
+    <link rel="stylesheet" href="/static/css/themes.css">
+    <link rel="stylesheet" href="/static/css/main.css">
+    <link rel="stylesheet" href="/static/css/components.css">
+</head>
+<body>
+    {% block content %}{% endblock %}
+
+    <script src="/static/js/vendor/socket.io.min.js"></script>
+    <script>
+        // Inline socket.io fallback - but we need local version
+        // For offline: save socket.io.min.js to static/js/vendor/
+    </script>
+    <script src="/static/js/i18n.js"></script>
+    <script src="/static/js/settings.js"></script>
+    <script src="/static/js/upload.js"></script>
+    <script src="/static/js/realtime.js"></script>
+    <script src="/static/js/app.js"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>
