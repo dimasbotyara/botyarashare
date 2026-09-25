@@ -1,0 +1,388 @@
+/* === FONTS === */
+@font-face {
+    font-family: 'Geist';
+    src: url('/static/fonts/Geist/geist-sans-latin-400-normal.woff2') format('woff2');
+    font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+    font-family: 'Geist';
+    src: url('/static/fonts/Geist/geist-sans-latin-500-normal.woff2') format('woff2');
+    font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+    font-family: 'Geist';
+    src: url('/static/fonts/Geist/geist-sans-latin-600-normal.woff2') format('woff2');
+    font-weight: 600; font-style: normal; font-display: swap;
+}
+@font-face {
+    font-family: 'Geist';
+    src: url('/static/fonts/Geist/geist-sans-latin-700-normal.woff2') format('woff2');
+    font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+    font-family: 'Inter';
+    src: url('/static/fonts/Inter/inter-latin-400-normal.woff2') format('woff2'),
+    url('/static/fonts/Inter/inter-cyrillic-400-normal.woff2') format('woff2');
+    font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+    font-family: 'Inter';
+    src: url('/static/fonts/Inter/inter-latin-500-normal.woff2') format('woff2'),
+    url('/static/fonts/Inter/inter-cyrillic-500-normal.woff2') format('woff2');
+    font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+    font-family: 'Inter';
+    src: url('/static/fonts/Inter/inter-latin-600-normal.woff2') format('woff2'),
+    url('/static/fonts/Inter/inter-cyrillic-600-normal.woff2') format('woff2');
+    font-weight: 600; font-style: normal; font-display: swap;
+}
+@font-face {
+    font-family: 'Inter';
+    src: url('/static/fonts/Inter/inter-latin-700-normal.woff2') format('woff2'),
+    url('/static/fonts/Inter/inter-cyrillic-700-normal.woff2') format('woff2');
+    font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+    font-family: 'Manrope';
+    src: url('/static/fonts/Manrope/manrope-latin-400-normal.woff2') format('woff2'),
+    url('/static/fonts/Manrope/manrope-cyrillic-400-normal.woff2') format('woff2');
+    font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+    font-family: 'Manrope';
+    src: url('/static/fonts/Manrope/manrope-latin-500-normal.woff2') format('woff2'),
+    url('/static/fonts/Manrope/manrope-cyrillic-500-normal.woff2') format('woff2');
+    font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+    font-family: 'Manrope';
+    src: url('/static/fonts/Manrope/manrope-latin-600-normal.woff2') format('woff2'),
+    url('/static/fonts/Manrope/manrope-cyrillic-600-normal.woff2') format('woff2');
+    font-weight: 600; font-style: normal; font-display: swap;
+}
+@font-face {
+    font-family: 'Manrope';
+    src: url('/static/fonts/Manrope/manrope-latin-700-normal.woff2') format('woff2'),
+    url('/static/fonts/Manrope/manrope-cyrillic-700-normal.woff2') format('woff2');
+    font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+    font-family: 'Symbols Nerd Font';
+    src: url('/static/fonts/Symbols/SymbolsNerdFont-Regular.ttf') format('truetype');
+    font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+    font-family: 'Symbols Nerd Font Mono';
+    src: url('/static/fonts/Symbols/SymbolsNerdFontMono-Regular.ttf') format('truetype');
+    font-weight: 400; font-style: normal; font-display: swap;
+}
+
+/* === CATPPUCCIN MOCHA === */
+[data-theme="catppuccin-mocha"] {
+    --bg-base: #1e1e2e;
+    --bg-mantle: #181825;
+    --bg-crust: #11111b;
+    --bg-surface0: #313244;
+    --bg-surface1: #45475a;
+    --bg-surface2: #585b70;
+    --bg-overlay0: #6c7086;
+    --text: #cdd6f4;
+    --text-sub: #bac2de;
+    --text-overlay: #a6adc8;
+    --text-muted: #6c7086;
+    --red: #f38ba8;
+    --green: #a6e3a1;
+    --yellow: #f9e2af;
+    --blue: #89b4fa;
+    --mauve: #cba6f7;
+    --pink: #f5c2e7;
+    --teal: #94e2d5;
+    --sky: #89dceb;
+    --peach: #fab387;
+    --lavender: #b4befe;
+    --sapphire: #74c7ec;
+    --rosewater: #f5e0dc;
+    --flamingo: #f2cdcd;
+    --maroon: #eba0ac;
+}
+[data-theme="catppuccin-mocha"][data-accent="green"]  { --accent: var(--green); --accent-dim: #a6e3a140; }
+[data-theme="catppuccin-mocha"][data-accent="teal"]   { --accent: var(--teal); --accent-dim: #94e2d540; }
+[data-theme="catppuccin-mocha"][data-accent="blue"]   { --accent: var(--blue); --accent-dim: #89b4fa40; }
+[data-theme="catppuccin-mocha"][data-accent="mauve"]  { --accent: var(--mauve); --accent-dim: #cba6f740; }
+[data-theme="catppuccin-mocha"][data-accent="pink"]   { --accent: var(--pink); --accent-dim: #f5c2e740; }
+[data-theme="catppuccin-mocha"][data-accent="peach"]  { --accent: var(--peach); --accent-dim: #fab38740; }
+[data-theme="catppuccin-mocha"][data-accent="red"]    { --accent: var(--red); --accent-dim: #f38ba840; }
+[data-theme="catppuccin-mocha"][data-accent="yellow"] { --accent: var(--yellow); --accent-dim: #f9e2af40; }
+[data-theme="catppuccin-mocha"][data-accent="sky"]    { --accent: var(--sky); --accent-dim: #89dceb40; }
+[data-theme="catppuccin-mocha"][data-accent="lavender"] { --accent: var(--lavender); --accent-dim: #b4befe40; }
+[data-theme="catppuccin-mocha"][data-accent="sapphire"] { --accent: var(--sapphire); --accent-dim: #74c7ec40; }
+[data-theme="catppuccin-mocha"][data-accent="rosewater"] { --accent: var(--rosewater); --accent-dim: #f5e0dc40; }
+
+/* === CATPPUCCIN MACCHIATO === */
+[data-theme="catppuccin-macchiato"] {
+    --bg-base: #24273a;
+    --bg-mantle: #1e2030;
+    --bg-crust: #181926;
+    --bg-surface0: #363a4f;
+    --bg-surface1: #494d64;
+    --bg-surface2: #5b6078;
+    --bg-overlay0: #6e738d;
+    --text: #cad3f5;
+    --text-sub: #b8c0e0;
+    --text-overlay: #a5adcb;
+    --text-muted: #6e738d;
+    --red: #ed8796;
+    --green: #a6da95;
+    --yellow: #eed49f;
+    --blue: #8aadf4;
+    --mauve: #c6a0f6;
+    --pink: #f5bde6;
+    --teal: #8bd5ca;
+    --sky: #91d7e3;
+    --peach: #f5a97f;
+    --lavender: #b7bdf8;
+    --sapphire: #7dc4e4;
+    --rosewater: #f4dbd6;
+    --flamingo: #f0c6c6;
+    --maroon: #ee99a0;
+}
+[data-theme="catppuccin-macchiato"][data-accent="mauve"]  { --accent: var(--mauve); --accent-dim: #c6a0f640; }
+[data-theme="catppuccin-macchiato"][data-accent="green"]  { --accent: var(--green); --accent-dim: #a6da9540; }
+[data-theme="catppuccin-macchiato"][data-accent="teal"]   { --accent: var(--teal); --accent-dim: #8bd5ca40; }
+[data-theme="catppuccin-macchiato"][data-accent="blue"]   { --accent: var(--blue); --accent-dim: #8aadf440; }
+[data-theme="catppuccin-macchiato"][data-accent="pink"]   { --accent: var(--pink); --accent-dim: #f5bde640; }
+[data-theme="catppuccin-macchiato"][data-accent="peach"]  { --accent: var(--peach); --accent-dim: #f5a97f40; }
+[data-theme="catppuccin-macchiato"][data-accent="red"]    { --accent: var(--red); --accent-dim: #ed879640; }
+[data-theme="catppuccin-macchiato"][data-accent="yellow"] { --accent: var(--yellow); --accent-dim: #eed49f40; }
+[data-theme="catppuccin-macchiato"][data-accent="sky"]    { --accent: var(--sky); --accent-dim: #91d7e340; }
+[data-theme="catppuccin-macchiato"][data-accent="lavender"] { --accent: var(--lavender); --accent-dim: #b7bdf840; }
+[data-theme="catppuccin-macchiato"][data-accent="sapphire"] { --accent: var(--sapphire); --accent-dim: #7dc4e440; }
+[data-theme="catppuccin-macchiato"][data-accent="rosewater"] { --accent: var(--rosewater); --accent-dim: #f4dbd640; }
+
+/* === CATPPUCCIN FRAPPE === */
+[data-theme="catppuccin-frappe"] {
+    --bg-base: #303446;
+    --bg-mantle: #292c3c;
+    --bg-crust: #232634;
+    --bg-surface0: #414559;
+    --bg-surface1: #51576d;
+    --bg-surface2: #626880;
+    --bg-overlay0: #737994;
+    --text: #c6d0f5;
+    --text-sub: #b5bfe2;
+    --text-overlay: #a5adce;
+    --text-muted: #737994;
+    --red: #e78284;
+    --green: #a6d189;
+    --yellow: #e5c890;
+    --blue: #8caaee;
+    --mauve: #ca9ee6;
+    --pink: #f4b8e4;
+    --teal: #81c8be;
+    --sky: #99d1db;
+    --peach: #ef9f76;
+    --lavender: #babbf1;
+    --sapphire: #85c1dc;
+    --rosewater: #f2d5cf;
+    --flamingo: #eebebe;
+    --maroon: #ea999c;
+}
+[data-theme="catppuccin-frappe"][data-accent="sapphire"] { --accent: var(--sapphire); --accent-dim: #85c1dc40; }
+[data-theme="catppuccin-frappe"][data-accent="green"]  { --accent: var(--green); --accent-dim: #a6d18940; }
+[data-theme="catppuccin-frappe"][data-accent="teal"]   { --accent: var(--teal); --accent-dim: #81c8be40; }
+[data-theme="catppuccin-frappe"][data-accent="blue"]   { --accent: var(--blue); --accent-dim: #8caaee40; }
+[data-theme="catppuccin-frappe"][data-accent="mauve"]  { --accent: var(--mauve); --accent-dim: #ca9ee640; }
+[data-theme="catppuccin-frappe"][data-accent="pink"]   { --accent: var(--pink); --accent-dim: #f4b8e440; }
+[data-theme="catppuccin-frappe"][data-accent="peach"]  { --accent: var(--peach); --accent-dim: #ef9f7640; }
+[data-theme="catppuccin-frappe"][data-accent="red"]    { --accent: var(--red); --accent-dim: #e7828440; }
+[data-theme="catppuccin-frappe"][data-accent="yellow"] { --accent: var(--yellow); --accent-dim: #e5c89040; }
+[data-theme="catppuccin-frappe"][data-accent="sky"]    { --accent: var(--sky); --accent-dim: #99d1db40; }
+[data-theme="catppuccin-frappe"][data-accent="lavender"] { --accent: var(--lavender); --accent-dim: #babbf140; }
+[data-theme="catppuccin-frappe"][data-accent="rosewater"] { --accent: var(--rosewater); --accent-dim: #f2d5cf40; }
+
+/* === CATPPUCCIN LATTE === */
+[data-theme="catppuccin-latte"] {
+    --bg-base: #eff1f5;
+    --bg-mantle: #e6e9ef;
+    --bg-crust: #dce0e8;
+    --bg-surface0: #ccd0da;
+    --bg-surface1: #bcc0cc;
+    --bg-surface2: #acb0be;
+    --bg-overlay0: #9ca0b0;
+    --text: #4c4f69;
+    --text-sub: #5c5f77;
+    --text-overlay: #6c6f85;
+    --text-muted: #9ca0b0;
+    --red: #d20f39;
+    --green: #40a02b;
+    --yellow: #df8e1d;
+    --blue: #1e66f5;
+    --mauve: #8839ef;
+    --pink: #ea76cb;
+    --teal: #179299;
+    --sky: #04a5e5;
+    --peach: #fe640b;
+    --lavender: #7287fd;
+    --sapphire: #209fb5;
+    --rosewater: #dc8a78;
+    --flamingo: #dd7878;
+    --maroon: #e64553;
+}
+[data-theme="catppuccin-latte"][data-accent="lavender"] { --accent: var(--lavender); --accent-dim: #7287fd40; }
+[data-theme="catppuccin-latte"][data-accent="green"]  { --accent: var(--green); --accent-dim: #40a02b40; }
+[data-theme="catppuccin-latte"][data-accent="teal"]   { --accent: var(--teal); --accent-dim: #17929940; }
+[data-theme="catppuccin-latte"][data-accent="blue"]   { --accent: var(--blue); --accent-dim: #1e66f540; }
+[data-theme="catppuccin-latte"][data-accent="mauve"]  { --accent: var(--mauve); --accent-dim: #8839ef40; }
+[data-theme="catppuccin-latte"][data-accent="pink"]   { --accent: var(--pink); --accent-dim: #ea76cb40; }
+[data-theme="catppuccin-latte"][data-accent="peach"]  { --accent: var(--peach); --accent-dim: #fe640b40; }
+[data-theme="catppuccin-latte"][data-accent="red"]    { --accent: var(--red); --accent-dim: #d20f3940; }
+[data-theme="catppuccin-latte"][data-accent="yellow"] { --accent: var(--yellow); --accent-dim: #df8e1d40; }
+[data-theme="catppuccin-latte"][data-accent="sky"]    { --accent: var(--sky); --accent-dim: #04a5e540; }
+[data-theme="catppuccin-latte"][data-accent="sapphire"] { --accent: var(--sapphire); --accent-dim: #209fb540; }
+[data-theme="catppuccin-latte"][data-accent="rosewater"] { --accent: var(--rosewater); --accent-dim: #dc8a7840; }
+
+/* === NORD === */
+[data-theme="nord"] {
+    --bg-base: #2e3440;
+    --bg-mantle: #292e39;
+    --bg-crust: #242933;
+    --bg-surface0: #3b4252;
+    --bg-surface1: #434c5e;
+    --bg-surface2: #4c566a;
+    --bg-overlay0: #616e88;
+    --text: #eceff4;
+    --text-sub: #e5e9f0;
+    --text-overlay: #d8dee9;
+    --text-muted: #616e88;
+    --red: #bf616a;
+    --green: #a3be8c;
+    --yellow: #ebcb8b;
+    --blue: #81a1c1;
+    --mauve: #b48ead;
+    --pink: #d08770;
+    --teal: #8fbcbb;
+    --sky: #88c0d0;
+    --peach: #d08770;
+    --lavender: #81a1c1;
+    --sapphire: #5e81ac;
+    --rosewater: #d8dee9;
+    --flamingo: #bf616a;
+    --maroon: #bf616a;
+}
+[data-theme="nord"][data-accent="frost"]  { --accent: #88c0d0; --accent-dim: #88c0d040; }
+[data-theme="nord"][data-accent="green"]  { --accent: #a3be8c; --accent-dim: #a3be8c40; }
+[data-theme="nord"][data-accent="blue"]   { --accent: #81a1c1; --accent-dim: #81a1c140; }
+[data-theme="nord"][data-accent="purple"] { --accent: #b48ead; --accent-dim: #b48ead40; }
+[data-theme="nord"][data-accent="red"]    { --accent: #bf616a; --accent-dim: #bf616a40; }
+[data-theme="nord"][data-accent="yellow"] { --accent: #ebcb8b; --accent-dim: #ebcb8b40; }
+[data-theme="nord"][data-accent="orange"] { --accent: #d08770; --accent-dim: #d0877040; }
+[data-theme="nord"][data-accent="teal"]   { --accent: #8fbcbb; --accent-dim: #8fbcbb40; }
+
+/* === GRUVBOX DARK === */
+[data-theme="gruvbox-dark"] {
+    --bg-base: #282828;
+    --bg-mantle: #1d2021;
+    --bg-crust: #1b1b1b;
+    --bg-surface0: #3c3836;
+    --bg-surface1: #504945;
+    --bg-surface2: #665c54;
+    --bg-overlay0: #7c6f64;
+    --text: #ebdbb2;
+    --text-sub: #d5c4a1;
+    --text-overlay: #bdae93;
+    --text-muted: #7c6f64;
+    --red: #fb4934;
+    --green: #b8bb26;
+    --yellow: #fabd2f;
+    --blue: #83a598;
+    --mauve: #d3869b;
+    --pink: #d3869b;
+    --teal: #8ec07c;
+    --sky: #83a598;
+    --peach: #fe8019;
+    --lavender: #83a598;
+    --sapphire: #458588;
+    --rosewater: #ebdbb2;
+    --flamingo: #fb4934;
+    --maroon: #cc241d;
+}
+[data-theme="gruvbox-dark"][data-accent="aqua"]   { --accent: #8ec07c; --accent-dim: #8ec07c40; }
+[data-theme="gruvbox-dark"][data-accent="green"]  { --accent: #b8bb26; --accent-dim: #b8bb2640; }
+[data-theme="gruvbox-dark"][data-accent="blue"]   { --accent: #83a598; --accent-dim: #83a59840; }
+[data-theme="gruvbox-dark"][data-accent="purple"] { --accent: #d3869b; --accent-dim: #d3869b40; }
+[data-theme="gruvbox-dark"][data-accent="red"]    { --accent: #fb4934; --accent-dim: #fb493440; }
+[data-theme="gruvbox-dark"][data-accent="yellow"] { --accent: #fabd2f; --accent-dim: #fabd2f40; }
+[data-theme="gruvbox-dark"][data-accent="orange"] { --accent: #fe8019; --accent-dim: #fe801940; }
+
+/* === TOKYO NIGHT === */
+[data-theme="tokyo-night"] {
+    --bg-base: #1a1b26;
+    --bg-mantle: #16161e;
+    --bg-crust: #13131a;
+    --bg-surface0: #24283b;
+    --bg-surface1: #2f3549;
+    --bg-surface2: #3b4261;
+    --bg-overlay0: #545c7e;
+    --text: #c0caf5;
+    --text-sub: #a9b1d6;
+    --text-overlay: #9aa5ce;
+    --text-muted: #545c7e;
+    --red: #f7768e;
+    --green: #9ece6a;
+    --yellow: #e0af68;
+    --blue: #7aa2f7;
+    --mauve: #bb9af7;
+    --pink: #ff007c;
+    --teal: #73daca;
+    --sky: #7dcfff;
+    --peach: #ff9e64;
+    --lavender: #7aa2f7;
+    --sapphire: #2ac3de;
+    --rosewater: #c0caf5;
+    --flamingo: #f7768e;
+    --maroon: #db4b4b;
+}
+[data-theme="tokyo-night"][data-accent="blue"]   { --accent: #7aa2f7; --accent-dim: #7aa2f740; }
+[data-theme="tokyo-night"][data-accent="green"]  { --accent: #9ece6a; --accent-dim: #9ece6a40; }
+[data-theme="tokyo-night"][data-accent="purple"] { --accent: #bb9af7; --accent-dim: #bb9af740; }
+[data-theme="tokyo-night"][data-accent="teal"]   { --accent: #73daca; --accent-dim: #73daca40; }
+[data-theme="tokyo-night"][data-accent="red"]    { --accent: #f7768e; --accent-dim: #f7768e40; }
+[data-theme="tokyo-night"][data-accent="yellow"] { --accent: #e0af68; --accent-dim: #e0af6840; }
+[data-theme="tokyo-night"][data-accent="orange"] { --accent: #ff9e64; --accent-dim: #ff9e6440; }
+[data-theme="tokyo-night"][data-accent="cyan"]   { --accent: #7dcfff; --accent-dim: #7dcfff40; }
+
+/* === ROSE PINE === */
+[data-theme="rose-pine"] {
+    --bg-base: #191724;
+    --bg-mantle: #1f1d2e;
+    --bg-crust: #16141f;
+    --bg-surface0: #26233a;
+    --bg-surface1: #2a2837;
+    --bg-surface2: #393552;
+    --bg-overlay0: #6e6a86;
+    --text: #e0def4;
+    --text-sub: #ccc9e3;
+    --text-overlay: #908caa;
+    --text-muted: #6e6a86;
+    --red: #eb6f92;
+    --green: #31748f;
+    --yellow: #f6c177;
+    --blue: #9ccfd8;
+    --mauve: #c4a7e7;
+    --pink: #ebbcba;
+    --teal: #9ccfd8;
+    --sky: #9ccfd8;
+    --peach: #f6c177;
+    --lavender: #c4a7e7;
+    --sapphire: #31748f;
+    --rosewater: #ebbcba;
+    --flamingo: #eb6f92;
+    --maroon: #eb6f92;
+}
+[data-theme="rose-pine"][data-accent="rose"]   { --accent: #ebbcba; --accent-dim: #ebbcba40; }
+[data-theme="rose-pine"][data-accent="pine"]   { --accent: #31748f; --accent-dim: #31748f40; }
+[data-theme="rose-pine"][data-accent="foam"]   { --accent: #9ccfd8; --accent-dim: #9ccfd840; }
+[data-theme="rose-pine"][data-accent="iris"]   { --accent: #c4a7e7; --accent-dim: #c4a7e740; }
+[data-theme="rose-pine"][data-accent="gold"]   { --accent: #f6c177; --accent-dim: #f6c17740; }
+[data-theme="rose-pine"][data-accent="love"]   { --accent: #eb6f92; --accent-dim: #eb6f9240; }
