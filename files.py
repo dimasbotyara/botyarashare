@@ -1,11 +1,11 @@
 from flask import Blueprint, request, jsonify, Response
 from flask_login import login_required, current_user
-from models import db, SharedFile
+from models import db, SharedFile, User, utcnow
 from crypto import FileCrypto
 from config import Config
 import os
 import secrets
-import time
+from sqlalchemy import or_
 
 files_bp = Blueprint('files', __name__)
 crypto = FileCrypto()
@@ -23,8 +23,21 @@ def upload_file():
 
     share_type = request.form.get('share_type', 'link')
     recipient_id = request.form.get('recipient_id')
-    max_downloads = int(request.form.get('max_downloads', 0))
-    expire_minutes = int(request.form.get('expire_minutes', 1440))
+    try:
+        max_downloads = int(request.form.get('max_downloads', 0))
+        expire_minutes = int(request.form.get('expire_minutes', 1440))
+        recipient_id = int(recipient_id) if recipient_id else None
+    except (ValueError, TypeError):
+        return jsonify({'error': 'invalid_settings'}), 400
+    if (share_type not in ('link', 'direct') or not 0 <= max_downloads <= 1000
+            or not 0 <= expire_minutes <= 10080 or len(file.filename) > 512):
+        return jsonify({'error': 'invalid_settings'}), 400
+    if share_type == 'direct':
+        recipient = db.session.get(User, recipient_id) if recipient_id else None
+        if not recipient or not recipient.accept_files or recipient.id == current_user.id:
+            return jsonify({'error': 'user_not_accepting'}), 400
+    else:
+        recipient_id = None
 
     file_id = secrets.token_urlsafe(12)[:16]
 
@@ -52,6 +65,10 @@ def upload_file():
     # Encrypt
     try:
         crypto.encrypt_file(temp_path, encrypted_path)
+    except Exception:
+        if os.path.exists(encrypted_path):
+            os.remove(encrypted_path)
+        raise
     finally:
         if os.path.exists(temp_path):
             os.remove(temp_path)
@@ -68,12 +85,18 @@ def upload_file():
         file_size=total_size,
         owner_id=current_user.id,
         share_type=share_type,
-        recipient_id=int(recipient_id) if recipient_id else None,
+        recipient_id=recipient_id,
         max_downloads=max_downloads,
         expire_at=expire_at
     )
     db.session.add(shared_file)
-    db.session.commit()
+    try:
+        db.session.commit()
+    except Exception:
+        db.session.rollback()
+        if os.path.exists(encrypted_path):
+            os.remove(encrypted_path)
+        raise
 
     return jsonify({
         'success': True,
@@ -132,10 +155,17 @@ def delete_file(file_id):
     return jsonify({'success': True})
 
 
+def can_access(f):
+    return (f.share_type != 'direct' or
+            (current_user.is_authenticated and current_user.id in (f.owner_id, f.recipient_id)))
+
+
 @files_bp.route('/api/files/<file_id>/info')
 def file_info(file_id):
     f = db.session.get(SharedFile, file_id)  # ← изменено
     if not f or f.is_deleted:
+        return jsonify({'error': 'not_found'}), 404
+    if not can_access(f):
         return jsonify({'error': 'not_found'}), 404
     if f.is_expired():
         return jsonify({'error': 'expired'}), 410
@@ -153,29 +183,44 @@ def download_file(file_id):
     f = db.session.get(SharedFile, file_id)  # ← изменено
     if not f or f.is_deleted:
         return jsonify({'error': 'not_found'}), 404
+    if not can_access(f):
+        return jsonify({'error': 'not_found'}), 404
     if f.is_expired():
         return jsonify({'error': 'expired'}), 410
 
-    f.download_count += 1
+    if not os.path.isfile(f.encrypted_path):
+        return jsonify({'error': 'not_found'}), 404
 
-    from flask_login import current_user as cu
-    if cu.is_authenticated and f.recipient_id == cu.id:
-        f.recipient_received = True
+    # HEAD requests must not consume a download. Reserve a slot atomically so
+    # concurrent requests cannot exceed the configured download limit.
+    if request.method != 'HEAD':
+        values = {SharedFile.download_count: SharedFile.download_count + 1}
+        if current_user.is_authenticated and f.recipient_id == current_user.id:
+            values[SharedFile.recipient_received] = True
+        updated = SharedFile.query.filter(
+            SharedFile.id == file_id, SharedFile.is_deleted.is_(False),
+            or_(SharedFile.expire_at.is_(None), SharedFile.expire_at > utcnow()),
+            or_(SharedFile.max_downloads == 0,
+                SharedFile.download_count < SharedFile.max_downloads)
+        ).update(values, synchronize_session=False)
+        db.session.commit()
+        if not updated:
+            return jsonify({'error': 'expired'}), 410
 
-    db.session.commit()
+    # Capture scalar values before the request context/session is torn down.
+    encrypted_path, original_name, file_size = f.encrypted_path, f.original_name, f.file_size
 
     def generate():
-        for chunk in crypto.decrypt_file_stream(f.encrypted_path):
-            yield chunk
+        yield from crypto.decrypt_file_stream(encrypted_path)
 
     from urllib.parse import quote
-    encoded_name = quote(f.original_name)
+    encoded_name = quote(original_name, safe='')
 
     return Response(
         generate(),
         mimetype='application/octet-stream',
         headers={
             'Content-Disposition': f"attachment; filename*=UTF-8''{encoded_name}",
-            'Content-Length': str(f.file_size)
+            'Content-Length': str(file_size)
         }
     )
