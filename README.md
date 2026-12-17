@@ -195,3 +195,14 @@ MIT © [dimasbotyara](https://github.com/dimasbotyara)
 Made with 💚 and Catppuccin
 
 </div>
+
+### Tests
+
+Run the regression tests after installing the requirements:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Direct transfers are accessible only to the sender and the selected recipient,
+who must be signed in. Link transfers remain accessible to anyone with the link.

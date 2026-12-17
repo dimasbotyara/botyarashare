@@ -119,11 +119,16 @@ def handle_send_file(data):
     if not current_user.is_authenticated:
         return
 
+    if not isinstance(data, dict):
+        return
     recipient_id = data.get('recipient_id')
     file_id = data.get('file_id')
-    file_name = data.get('file_name')
-    file_size = data.get('file_size')
 
+    f = db.session.get(SharedFile, file_id)
+    if (not f or f.owner_id != current_user.id or f.share_type != 'direct'
+            or f.recipient_id != recipient_id or f.is_expired()):
+        emit('send_error', {'error': 'not_found'})
+        return
     recipient = db.session.get(User, recipient_id)
     if not recipient or not recipient.accept_files:
         emit('send_error', {'error': 'user_not_accepting'})
@@ -131,8 +136,8 @@ def handle_send_file(data):
 
     emit('incoming_file', {
         'file_id': file_id,
-        'file_name': file_name,
-        'file_size': file_size,
+        'file_name': f.original_name,
+        'file_size': f.file_size,
         'sender_id': current_user.id,
         'sender_name': current_user.get_display_name()
     }, room=f'user_{recipient_id}')

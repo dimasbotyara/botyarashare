@@ -416,7 +416,7 @@ function refreshUsersPage() {
 
         // Sort: online first, then recent, then offline
         const order = { online: 0, recent: 1, offline: 2 };
-        data.users.sort((a, b) => (order[a.status] || 2) - (order[b.status] || 2));
+        data.users.sort((a, b) => (order[a.status] ?? 2) - (order[b.status] ?? 2));
 
         container.innerHTML = data.users.map(u => {
             const statusText = u.status === 'online' ? t('online') :
